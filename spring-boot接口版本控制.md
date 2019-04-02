@@ -5,7 +5,7 @@
 ## 一、新建spring boot项目
 ### 1.新建一个springboot项目，pom.xml的配置如下：
 
-<?xml version="1.0" encoding="UTF-8"?>
+`<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 
@@ -50,17 +50,17 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xs
             </plugin>
         </plugins>
     </build>
-</project>
+</project>`
 
 ### 2.application.yml配置文件如下：
-server:
+`server:
     context-path: /api
-    port: 8023
+    port: 8023`
 
 
 ## 二、实现自定义版本控制的代码
 ### 1、自定义版本控制的注解
-/**
+`/**
 * 自定义版本号
 * @author lich
 *
@@ -75,10 +75,10 @@ public @interface ApiVersion {
     * @return
     */
     int value();
-}
+}`
 
 ### 2、自定义url匹配逻辑
-/**
+`/**
 * 版本控制
 * @author lich
 *
@@ -136,13 +136,11 @@ public class ApiVersionCondition implements RequestCondition<ApiVersionCondition
         return apiVersion;
     }
 
-}
-
-
+}`
 
 ### 3、自定义匹配的处理器
 
-/**
+`/**
 * 自定义匹配处理器
 * @author lich
 */
@@ -165,12 +163,12 @@ public class CustomRequestMappingHandlerMapping extends RequestMappingHandlerMap
         return apiVersion == null ? null : new ApiVersionCondition(apiVersion.value());
     }
 
-}
+}`
 
 ### 4、自定义WebMvcConfigurationSupport
   核心代码如下：
 
-/**
+`/**
 * 注解配置类
 * @author lich
 *
@@ -189,10 +187,11 @@ public class WebConfig extends WebMvcConfigurationSupport {
         return handlerMapping;
     }
 
-}
+}`
+
 ## 三、编写测试的控制器
 ### 1、版本1的控制器：
-/**
+`/**
 * 版本控制验证1
 * @author lich
 *
@@ -208,11 +207,11 @@ public class ApiTest1Controller {
         System.out.println("版本是1的接口");
         return "hello,world .version is 1";
     }
-}
+}`
 
 
 ### 2、版本2的控制器：
-/**
+`/**
 * 版本控制验证2
 * @author lich
 *
@@ -238,7 +237,7 @@ public class ApiTest2Controller {
         return "hello,world .version is 2";
     }
 
-}
+}`
 
 ## 四、测试demo
 
